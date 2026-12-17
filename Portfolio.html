@@ -151,4 +151,114 @@
           </div>
         </article>
 
-      
+        <!-- Project 3: To-Do List -->
+        <article class="project-card glass reveal">
+          <div class="project-img-wrap todo-preview">
+            <div class="mini-todo-ui">
+              <div class="mini-todo-bar"></div>
+              <div class="mini-todo-item done"><span>✓</span> Design Portfolio UI</div>
+              <div class="mini-todo-item"><span>○</span> Review Capstone Docs</div>
+              <div class="mini-todo-item"><span>○</span> Sync Team Tasks</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-type">Web Application</span>
+            <h3>To-Do List</h3>
+            <p>
+              An interactive task management web app built with HTML, CSS, and JavaScript.
+              Try the live mini-demo inside!
+            </p>
+            <button class="btn-link" id="open-todo-demo">Try Live Demo →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag">Academic Journey</span>
+        <h2>Educational Background</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item glass reveal">
+          <span class="timeline-date">2023 – Present</span>
+          <h3>Bachelor of Science in Information Technology</h3>
+          <p>Northern Bukidnon State College</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+          <span class="timeline-date">2021 – 2023</span>
+          <h3>Information and Communication Technology</h3>
+          <p>Asian Business Cabletow Cooperative Academy</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+          <span class="timeline-date">2017 – 2021</span>
+          <h3>Junior High School</h3>
+          <p>Sankanan, Manolo Fortich, Bukidnon</p>
+        </div>
+
+        <div class="timeline-item glass reveal">
+          <span class="timeline-date">2010 – 2017</span>
+          <h3>Elementary</h3>
+          <p>Sankanan, Manolo Fortich, Bukidnon</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="contact-card glass reveal">
+        <div class="section-header">
+          <span class="section-tag">Get in Touch</span>
+          <h2>Let's Work Together</h2>
+          <p>Have a project idea, collaboration, or question? Send me a quick message.</p>
+        </div>
+
+        <form id="contact-form" class="contact-form">
+          <div class="form-row">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+          </div>
+          <textarea id="message" rows="4" placeholder="Your Message..." required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status" class="form-status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Samantha L. Gabitano. All rights reserved.</p>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-content glass">
+      <button class="modal-close" id="close-project-modal">&times;</button>
+      <img id="modal-img" src="" alt="Project Preview" />
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <div id="modal-tags" class="pill-list"></div>
+    </div>
+  </div>
+
+  <!-- Interactive To-Do Demo Modal -->
+  <div id="todo-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-content glass todo-modal-box">
+      <button class="modal-close" id="close-todo-modal">&times;</button>
+      <h3>To-Do List Demo</h3>
+      <p class="todo-sub">Add, complete, or remove tasks (saved locally in your browser).</p>
+      <form id="todo-form" class="todo-form">
+        <input type="text" id="todo-input" placeholder="Enter a new task..." required />
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <ul id="todo-list" class="todo-list"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
