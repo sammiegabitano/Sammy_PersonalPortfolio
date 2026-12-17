@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samantha L. Gabitano — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Accent Blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+
+  <!-- Navigation -->
+  <header class="navbar glass">
+    <div class="container nav-content">
+      <a href="#home" class="logo">SLG<span>.</span></a>
+      <nav id="nav-menu">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-btn">Contact</a>
+      </nav>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero container">
+      <div class="hero-text reveal">
+        <span class="badge">Student & Project Manager</span>
+        <h1>SAMANTHA L.<br /><span>GABITANO</span></h1>
+        <p class="location">📍 Sankanan, Manolo Fortich, Bukidnon</p>
+        <p class="quote">" ∇𝕍𝕀𝕀 ∆𝕍𝕀𝕀𝕀 "</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-image reveal">
+        <div class="image-frame glass">
+          <img src="images/profile.jpg" alt="Samantha L. Gabitano" />
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag">Introduction</span>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-card glass reveal">
+        <p>
+          I'm a student, currently in my <strong>4th year Bachelor's Degree</strong> in the program of
+          <strong>Bachelor of Science in Information Technology</strong> at Northern Bukidnon State College.
+        </p>
+        <p>
+          I was born and raised in <strong>Sankanan, Manolo Fortich, Bukidnon</strong>. As both a student
+          and a project manager, I enjoy organizing technical workflows, collaborating with teams, and
+          building practical web and IoT solutions that support my local community.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag">Capabilities</span>
+        <h2>Skills & Tools</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card glass reveal">
+          <div class="skill-icon">🎨</div>
+          <h3>Front End</h3>
+          <ul class="pill-list">
+            <li>HTML &amp; CSS</li>
+            <li>JavaScript</li>
+            <li>Bootstrap</li>
+          </ul>
+        </div>
+
+        <div class="skill-card glass reveal">
+          <div class="skill-icon">⚙️</div>
+          <h3>Backend</h3>
+          <ul class="pill-list">
+            <li>Node.js</li>
+            <li>Supabase</li>
+            <li>MariaDB</li>
+          </ul>
+        </div>
+
+        <div class="skill-card glass reveal">
+          <div class="skill-icon">🛠️</div>
+          <h3>Other Skills</h3>
+          <ul class="pill-list">
+            <li>Canva</li>
+            <li>Excel</li>
+            <li>Networking Basic</li>
+            <li>Computer Hardware &amp; Troubleshooting</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag">Portfolio</span>
+        <h2>Featured Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: LPMAS -->
+        <article class="project-card glass reveal">
+          <div class="project-img-wrap">
+            <img src="images/lpmas.jpg" alt="LPMAS - HAYAG Northern Bukidnon State College" />
+          </div>
+          <div class="project-body">
+            <span class="project-type">IoT &amp; Web System</span>
+            <h3>LPMAS</h3>
+            <p>
+              An IoT-Based Light Pollution Monitoring and Alert System for Greenhouse Floriculture
+              in Sankanan, Manolo Fortich, Bukidnon.
+            </p>
+            <button class="btn-link" data-project="lpmas">View Details →</button>
+          </div>
+        </article>
+
+        <!-- Project 2: SHA-FD -->
+        <article class="project-card glass reveal">
+          <div class="project-img-wrap light-bg">
+            <img src="images/sha-fd.jpeg" alt="SHA-FD Geo-Mapping Logo" />
+          </div>
+          <div class="project-body">
+            <span class="project-type">Geo-Mapping</span>
+            <h3>SHA-FD</h3>
+            <p>
+              A GeoMapping for Local Farmers Market and Fruit stand near Syre Highway.
+            </p>
+            <button class="btn-link" data-project="shafd">View Details →</button>
+          </div>
+        </article>
+
+      
