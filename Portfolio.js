@@ -31,17 +31,18 @@ document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 const projectData = {
   lpmas: {
     title: 'LPMAS — Light Pollution Monitoring and Alert System',
-    image: 'images/lpmas.jpg',
+    image: 'src/assets/775374425_37771005789213277_7925855005269244136_n_2.jpg',
     desc: 'An IoT-Based Light Pollution Monitoring and Alert System for Greenhouse Floriculture in Sankanan, Manolo Fortich, Bukidnon. Built to monitor ambient light levels and deliver timely alerts for controlled greenhouse environments.',
     tags: ['IoT', 'Monitoring & Alerts', 'Web Dashboard', 'Project Management'],
   },
   shafd: {
     title: 'SHA-FD — Local Farmers Market Geo-Mapping',
-    image: 'images/sha-fd.jpeg',
+    image: 'src/assets/Gemini_Generated_Image_2.jpeg',
     desc: 'A GeoMapping project for Local Farmers Markets and Fruit Stands near Syre Highway, making it easier for commuters and residents to discover local produce vendors.',
     tags: ['Geo-Mapping', 'HTML & CSS', 'JavaScript', 'Community Tech'],
   },
 };
+
 
 const projectModal = document.getElementById('project-modal');
 const modalImg = document.getElementById('modal-img');
