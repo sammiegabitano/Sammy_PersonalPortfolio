@@ -31,14 +31,14 @@ document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 const projectData = {
   lpmas: {
     title: 'LPMAS — Light Pollution Monitoring and Alert System',
-    image: 'src/assets/775374425_37771005789213277_7925855005269244136_n_2.jpg',
-    desc: 'An IoT-Based Light Pollution Monitoring and Alert System for Greenhouse Floriculture in Sankanan, Manolo Fortich, Bukidnon. Built to monitor ambient light levels and deliver timely alerts for controlled greenhouse environments.',
+    image: '775374425_37771005789213277_7925855005269244136_n.png',
+    desc: 'An IoT-Based Light Pollution Monitoring and Alert System for Greenhouse Floriculture in Sankanan, Manolo Fortich, Bukidnon. Built to monitor ambient light levels and deliver timely alerts for controlled greenhouse environments. Commercial floriculture crops rely on strict dark-period cycles to bloom predictably. Unmonitored external artificial light intrusion around greenhouses disrupts flowering schedules and crop quality. Coordinated hardware sensor integration and a web monitoring dashboard that tracks ambient nighttime lux levels inside Sankanan greenhouses and triggers timely alerts when light thresholds are exceeded.',
     tags: ['IoT', 'Monitoring & Alerts', 'Web Dashboard', 'Project Management'],
   },
   shafd: {
     title: 'SHA-FD — Local Farmers Market Geo-Mapping',
-    image: 'src/assets/Gemini_Generated_Image_2.jpeg',
-    desc: 'A GeoMapping project for Local Farmers Markets and Fruit Stands near Syre Highway, making it easier for commuters and residents to discover local produce vendors.',
+    image: 'Gemini_Generated_Image.jpeg',
+    desc: 'A GeoMapping project for Local Farmers Markets and Fruit Stands near Syre Highway, making it easier for commuters and residents to discover local produce vendors. Travelers and local buyers often miss seasonal fruit stands and small-scale farmers markets along Syre Highway due to limited online visibility and scattered location information. Organized and built an interactive geo-mapping interface highlighting verified vendor pins, market categories, and clear route references near Syre Highway.',
     tags: ['Geo-Mapping', 'HTML & CSS', 'JavaScript', 'Community Tech'],
   },
 };
