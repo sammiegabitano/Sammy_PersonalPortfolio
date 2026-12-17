@@ -214,10 +214,67 @@
         <div class="section-header">
           <span class="section-tag">Get in Touch</span>
           <h2>Let's Work Together</h2>
-          <p>Have a project idea, collaboration, or question? Send me a quick message.</p>
+          <p>Have a project idea, collaboration, or question? Send me a quick message or reach out directly.</p>
         </div>
 
-        <form class="contact-box" id="contact-form" action="https://formsubmit.co/YOUR_EMAIL@gmail.com" method="POST">
+        <!-- Direct Contact Details & Facebook Button -->
+        <div class="contact-info-bar">
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              Email
+            </span>
+            <div class="email-action-row">
+              <a href="mailto:samanthagabitano015@gmail.com" id="contact-email-link" class="contact-detail-value">
+                samanthagabitano015@gmail.com
+              </a>
+              <button type="button" class="copy-email-btn" id="copy-email-btn">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              Phone
+            </span>
+            <div class="email-action-row">
+              <a href="tel:+639123456789" id="contact-phone-link" class="contact-detail-value">
+                +63 935 767 4897
+              </a>
+              <button type="button" class="copy-email-btn" id="copy-phone-btn">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Location
+            </span>
+            <span class="contact-detail-value">Sankanan, Manolo Fortich, Bukidnon</span>
+          </div>
+
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">Social</span>
+            <a
+              href="https://www.facebook.com/kailin.chabz"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-facebook"
+            >
+              <span>f</span> Facebook
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-box" id="contact-form" action="https://formsubmit.co/samanthagabitano015@gmail.com" method="POST">
           <!-- Optional settings -->
           <input type="hidden" name="_subject" value="New Message from Your Portfolio!" />
           <input type="hidden" name="_captcha" value="false" />
@@ -230,7 +287,7 @@
             </div>
             <div class="field">
               <label for="sender-email">Email</label>
-              <input type="email" id="sender-email" name="email" placeholder="you@example.com" required />
+              <input type="email" id="sender-email" name="email" placeholder="xiguang@example.com" required />
             </div>
           </div>
           <div class="field">
