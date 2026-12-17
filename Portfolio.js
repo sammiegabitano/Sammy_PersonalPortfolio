@@ -1,0 +1,157 @@
+// Dynamic footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile navigation toggle
+const menuToggle = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+
+menuToggle.addEventListener('click', () => {
+  navMenu.classList.toggle('open');
+});
+
+navMenu.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => navMenu.classList.remove('open'));
+});
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+// Project details modal
+const projectData = {
+  lpmas: {
+    title: 'LPMAS — Light Pollution Monitoring and Alert System',
+    image: 'images/lpmas.jpg',
+    desc: 'An IoT-Based Light Pollution Monitoring and Alert System for Greenhouse Floriculture in Sankanan, Manolo Fortich, Bukidnon. Built to monitor ambient light levels and deliver timely alerts for controlled greenhouse environments.',
+    tags: ['IoT', 'Monitoring & Alerts', 'Web Dashboard', 'Project Management'],
+  },
+  shafd: {
+    title: 'SHA-FD — Local Farmers Market Geo-Mapping',
+    image: 'images/sha-fd.jpeg',
+    desc: 'A GeoMapping project for Local Farmers Markets and Fruit Stands near Syre Highway, making it easier for commuters and residents to discover local produce vendors.',
+    tags: ['Geo-Mapping', 'HTML & CSS', 'JavaScript', 'Community Tech'],
+  },
+};
+
+const projectModal = document.getElementById('project-modal');
+const modalImg = document.getElementById('modal-img');
+const modalTitle = document.getElementById('modal-title');
+const modalDesc = document.getElementById('modal-desc');
+const modalTags = document.getElementById('modal-tags');
+
+document.querySelectorAll('[data-project]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const info = projectData[btn.dataset.project];
+    if (!info) return;
+    modalImg.src = info.image;
+    modalTitle.textContent = info.title;
+    modalDesc.textContent = info.desc;
+    modalTags.innerHTML = info.tags.map((t) => `<li>${t}</li>`).join('');
+    projectModal.classList.add('active');
+    projectModal.setAttribute('aria-hidden', 'false');
+  });
+});
+
+document.getElementById('close-project-modal').addEventListener('click', () => {
+  projectModal.classList.remove('active');
+  projectModal.setAttribute('aria-hidden', 'true');
+});
+
+projectModal.addEventListener('click', (e) => {
+  if (e.target === projectModal) {
+    projectModal.classList.remove('active');
+    projectModal.setAttribute('aria-hidden', 'true');
+  }
+});
+
+// Interactive To-Do List Demo
+const todoModal = document.getElementById('todo-modal');
+const openTodoBtn = document.getElementById('open-todo-demo');
+const closeTodoBtn = document.getElementById('close-todo-modal');
+const todoForm = document.getElementById('todo-form');
+const todoInput = document.getElementById('todo-input');
+const todoList = document.getElementById('todo-list');
+
+let todos = JSON.parse(localStorage.getItem('slg_todos')) || [
+  { text: 'Review project timeline', done: true },
+  { text: 'Prepare presentation slides', done: false },
+];
+
+function renderTodos() {
+  todoList.innerHTML = '';
+  todos.forEach((item, index) => {
+    const li = document.createElement('li');
+    if (item.done) li.classList.add('done');
+
+    const span = document.createElement('span');
+    span.textContent = item.text;
+    span.addEventListener('click', () => {
+      todos[index].done = !todos[index].done;
+      saveAndRender();
+    });
+
+    const del = document.createElement('button');
+    del.className = 'todo-delete';
+    del.textContent = 'Remove';
+    del.addEventListener('click', () => {
+      todos.splice(index, 1);
+      saveAndRender();
+    });
+
+    li.append(span, del);
+    todoList.appendChild(li);
+  });
+}
+
+function saveAndRender() {
+  localStorage.setItem('slg_todos', JSON.stringify(todos));
+  renderTodos();
+}
+
+openTodoBtn.addEventListener('click', () => {
+  renderTodos();
+  todoModal.classList.add('active');
+  todoModal.setAttribute('aria-hidden', 'false');
+});
+
+closeTodoBtn.addEventListener('click', () => {
+  todoModal.classList.remove('active');
+  todoModal.setAttribute('aria-hidden', 'true');
+});
+
+todoModal.addEventListener('click', (e) => {
+  if (e.target === todoModal) {
+    todoModal.classList.remove('active');
+    todoModal.setAttribute('aria-hidden', 'true');
+  }
+});
+
+todoForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = todoInput.value.trim();
+  if (!text) return;
+  todos.push({ text, done: false });
+  todoInput.value = '';
+  saveAndRender();
+});
+
+// Contact form feedback
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  formStatus.textContent = `Thank you, ${name}! Your message has been received.`;
+  contactForm.reset();
+});
