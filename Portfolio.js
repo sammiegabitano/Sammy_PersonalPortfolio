@@ -43,7 +43,6 @@ const projectData = {
   },
 };
 
-
 const projectModal = document.getElementById('project-modal');
 const modalImg = document.getElementById('modal-img');
 const modalTitle = document.getElementById('modal-title');
@@ -146,13 +145,47 @@ todoForm.addEventListener('submit', (e) => {
   saveAndRender();
 });
 
-// Contact form feedback
+// Contact form (sends directly to your email via FormSubmit)
 const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
+const contactFeedback = document.getElementById('contact-feedback');
+const sendBtn = document.getElementById('send-btn');
 
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const name = document.getElementById('name').value.trim();
-  formStatus.textContent = `Thank you, ${name}! Your message has been received.`;
-  contactForm.reset();
+
+  const name = document.getElementById('sender-name').value.trim();
+  const email = document.getElementById('sender-email').value.trim();
+  const message = document.getElementById('sender-message').value.trim();
+
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending...';
+  contactFeedback.textContent = '';
+
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/YOUR_EMAIL@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        message: message,
+        _subject: `Portfolio Inquiry from ${name}`,
+      }),
+    });
+
+    if (response.ok) {
+      contactFeedback.textContent = `Thanks, ${name}! Your message has been sent.`;
+      contactForm.reset();
+    } else {
+      contactFeedback.textContent = 'Something went wrong. Please try again.';
+    }
+  } catch (error) {
+    contactFeedback.textContent = 'Network error. Please check your connection and try again.';
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Send Message';
+  }
 });

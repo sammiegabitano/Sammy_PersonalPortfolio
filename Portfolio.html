@@ -217,14 +217,30 @@
           <p>Have a project idea, collaboration, or question? Send me a quick message.</p>
         </div>
 
-        <form id="contact-form" class="contact-form">
-          <div class="form-row">
-            <input type="text" id="name" placeholder="Your Name" required />
-            <input type="email" id="email" placeholder="Your Email" required />
+        <form class="contact-box" id="contact-form" action="https://formsubmit.co/YOUR_EMAIL@gmail.com" method="POST">
+          <!-- Optional settings -->
+          <input type="hidden" name="_subject" value="New Message from Your Portfolio!" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+
+          <div class="contact-row">
+            <div class="field">
+              <label for="sender-name">Name</label>
+              <input type="text" id="sender-name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="sender-email">Email</label>
+              <input type="email" id="sender-email" name="email" placeholder="you@example.com" required />
+            </div>
           </div>
-          <textarea id="message" rows="4" placeholder="Your Message..." required></textarea>
-          <button type="submit" class="btn btn-primary">Send Message</button>
-          <p id="form-status" class="form-status"></p>
+          <div class="field">
+            <label for="sender-message">Message</label>
+            <textarea id="sender-message" name="message" rows="4" placeholder="Tell me about your project or inquiry..." required></textarea>
+          </div>
+          <div class="contact-footer">
+            <button type="submit" class="btn-dark" id="send-btn">Send Message</button>
+            <span id="contact-feedback" class="feedback-text"></span>
+          </div>
         </form>
       </div>
     </section>
